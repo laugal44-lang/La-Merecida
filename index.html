@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA MERECIDA | Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@200;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #ffcc00;
+            --dark-bg: #030303;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glow: 0 0 20px rgba(255, 204, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fafafa;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .font-visionary { font-family: 'Syncopate', sans-serif; }
+
+        /* Estética Cyber-Luxe */
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+        }
+
+        .category-card {
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            border: 1px solid rgba(255,255,255,0.05);
+            filter: grayscale(1) opacity(0.5);
+            background: rgba(255,255,255,0.01);
+        }
+
+        .category-card:hover, .category-card.active {
+            filter: grayscale(0) opacity(1);
+            border-color: var(--gold);
+            background: rgba(255, 204, 0, 0.05);
+            transform: translateY(-8px);
+            box-shadow: var(--glow);
+        }
+
+        /* Mapa en modo oscuro */
+        .dark-map {
+            filter: invert(90%) hue-rotate(180deg) brightness(0.7) contrast(0.9);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 2rem;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .hero-scanline::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(255,204,0,0.03), transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+
+        .menu-item-appear {
+            animation: slideUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        /* Estilo para los iconos de redes sociales */
+        .social-icon {
+         transition: all 0.4s ease;
+         border: 1px solid rgba(255, 255, 255, 0.1);
+         background: rgba(255, 255, 255, 0.03);
+        }
+
+        .social-icon:hover {
+         color: var(--gold);
+         border-color: var(--gold);
+         box-shadow: var(--glow);
+         transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="main-nav" class="fixed w-full z-50 px-8 py-8 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-visionary font-bold tracking-[0.3em]">
+                <span class="text-white">LA</span><span class="text-[var(--gold)]">MERECIDA</span>
+            </div>
+            <div class="hidden md:flex space-x-12 text-[10px] font-bold uppercase tracking-[0.5em]">
+                <a href="#inicio" class="hover:text-[var(--gold)] transition">Inicio</a>
+                <a href="#catalogo" class="hover:text-[var(--gold)] transition">Catálogo</a>
+                <a href="#reservas" class="hover:text-[var(--gold)] transition">Reservas</a>
+                <a href="#ubicacion" class="hover:text-[var(--gold)] transition">Donde Estamos</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="relative h-[85vh] flex items-center justify-center overflow-hidden hero-scanline">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=80&w=2000')] bg-cover bg-center opacity-40 grayscale"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--dark-bg)] to-[var(--dark-bg)]"></div>
+        
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-6xl md:text-[7rem] font-visionary font-bold text-white tracking-tighter mb-4 animate-pulse">
+                PIZZERIA &<br><span class="text-[var(--gold)]">RESTAURANT</span>
+            </h1>
+            <p class="text-gray-500 text-xs md:text-sm tracking-[0.5em] uppercase font-light">
+                Necochea · Resistencia · Chaco
+            </p>
+        </div>
+    </section>
+
+    <section id="catalogo" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 text-center md:text-left">
+                <h2 class="text-4xl font-visionary text-white mb-2 uppercase">Menú</h2>
+                <div class="w-20 h-[2px] bg-[var(--gold)] mx-auto md:mx-0"></div>
+            </div>
+
+            <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-20">
+                </div>
+
+            <div id="menu-panel" class="glass-panel rounded-[2rem] p-8 md:p-20 hidden transition-all duration-700 overflow-hidden">
+                <div class="flex justify-between items-start mb-16">
+                    <div>
+                        <span class="text-[var(--gold)] font-visionary text-[10px] block mb-2 opacity-50 tracking-widest">/ ACCESSING_FILE</span>
+                        <h3 id="selected-category-title" class="text-4xl md:text-5xl font-visionary text-white tracking-tighter uppercase"></h3>
+                    </div>
+                    <button onclick="closeMenu()" class="group flex items-center gap-2 text-white/40 hover:text-white transition uppercase text-[10px] tracking-widest">
+                        Cerrar <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="menu-items-list" class="grid md:grid-cols-2 gap-x-20 gap-y-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservas" class="py-32 bg-[#050505] relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-panel p-10 md:p-20 rounded-[3rem] border-r-2 border-b-2 border-[var(--gold)]/20">
+                <h2 class="text-3xl font-visionary text-white text-center mb-12 tracking-widest">RESERVAS</h2>
+                <form id="booking-form" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <input type="text" id="name" placeholder="TITULAR" required class="bg-transparent border-b border-white/10 py-4 text-white outline-none focus:border-[var(--gold)] transition tracking-widest text-[10px] uppercase">
+                        <input type="number" id="guests" placeholder="CANTIDAD PERSONAS" required class="bg-transparent border-b border-white/10 py-4 text-white outline-none focus:border-[var(--gold)] transition tracking-widest text-[10px]">
+                        <input type="date" id="date" required class="bg-transparent border-b border-white/10 py-4 text-white outline-none focus:border-[var(--gold)] transition tracking-widest text-[10px] [color-scheme:dark]">
+                        <input type="time" id="time" required class="bg-transparent border-b border-white/10 py-4 text-white outline-none focus:border-[var(--gold)] transition tracking-widest text-[10px] [color-scheme:dark]">
+                    </div>
+                    <button type="submit" class="w-full py-6 bg-[var(--gold)] text-black font-bold uppercase tracking-[0.5em] text-[10px] hover:bg-white transition-all duration-500">
+                        Transmitir Reserva
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-10">
+                <h2 class="text-4xl font-visionary text-white tracking-tighter uppercase">LOCALIZACIÓN</h2>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-6 border-l-2 border-[var(--gold)] pl-6">
+                        <i class="fas fa-map-marker-alt text-[var(--gold)] mt-1"></i>
+                        <p class="text-gray-400 text-sm tracking-widest uppercase">Necochea, Resistencia, Chaco, Argentina</p>
+                    </div>
+                    <div class="flex items-start gap-6 border-l-2 border-white/10 pl-6">
+                        <i class="fas fa-clock text-[var(--gold)] mt-1"></i>
+                        <div class="text-gray-500 text-[10px] tracking-widest uppercase space-y-2">
+                            <p>Lun a Jue: 07:30-15:00 | 17:00-00:30</p>
+                            <p>Vie y Sab: 07:30-15:00 | 17:00-01:30</p>
+                            <p>Dom: 18:00-00:30</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[450px] overflow-hidden">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3540.66224328571!2d-58.9859551!3d-27.4641575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94450cf0c55f303f%3A0x6331908865671175!2sNecochea%20%2C%20H3500%20Resistencia%2C%20Chaco!5e0!3m2!1ses!2sar!4v1715456000000!5m2!1ses!2sar" 
+                    class="w-full h-full dark-map" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+<footer class="py-20 border-t border-white/5 bg-black">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <div class="text-lg font-visionary text-white mb-8 tracking-[0.4em]">LA MERECIDA</div>
+        
+        <div class="flex justify-center gap-6 mb-10">
+            <a href="https://instagram.com/tu_usuario" target="_blank" class="social-icon w-12 h-12 rounded-full flex items-center justify-center text-white/60">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://facebook.com/tu_usuario" target="_blank" class="social-icon w-12 h-12 rounded-full flex items-center justify-center text-white/60">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://tiktok.com/@tu_usuario" target="_blank" class="social-icon w-12 h-12 rounded-full flex items-center justify-center text-white/60">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+
+        <p class="text-[8px] text-gray-600 tracking-[0.8em] uppercase">2026 // DERECHOS RESERVADOS</p>
+    </div>
+</footer>
+
+    <a href="https://wa.me/5403624777742" class="fixed bottom-8 right-8 w-14 h-14 bg-[#25d366] text-white rounded-2xl flex items-center justify-center text-2xl z-50 shadow-2xl hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Los mismos datos completos de la versión anterior
+        const laMercedMenu = {
+            "cafeteria": { icon: "fa-mug-hot", items: [{ n: "Café Expresso", d: "Tostado natural.", p: "Consultar" }, { n: "Capuccino", d: "Espuma cremosa.", p: "Consultar" }] },
+            "entradas": { icon: "fa-utensils", items: [{ n: "Rabas La Merced", d: "Aros de calamar frescos.", p: "Consultar" }, { n: "Gambas al Ajillo", d: "Langostinos en oliva.", p: "Consultar" }] },
+            "empanadas": { icon: "fa-doughnut-dot", items: [{ n: "Carne a Cuchillo", d: "Receta tradicional.", p: "Consultar" }] },
+            "pizzas": { icon: "fa-pizza-slice", items: [{ n: "Muzzarella", d: "Salsa artesanal.", p: "Consultar" }, { n: "Especial", d: "Jamón y morrones.", p: "Consultar" }] },
+            "lomos": { icon: "fa-bread-slice", items: [{ n: "Lomo La Merced", d: "Completo con vegetales.", p: "Consultar" }] },
+            "hamburguesas": { icon: "fa-hamburger", items: [{ n: "Classic Burger", d: "180g carne casera.", p: "Consultar" }] },
+            "sandwiches": { icon: "fa-sandwich", items: [{ n: "Tostado de Miga", d: "Jamón y queso dorado.", p: "Consultar" }] },
+            "milanesas": { icon: "fa-drumstick-bite", items: [{ n: "Napolitana Full", d: "Muzzarella y salsa.", p: "Consultar" }] },
+            "pastas": { icon: "fa-bowl-rice", items: [{ n: "Sorrentinos", d: "Caseros jamón y queso.", p: "Consultar" }] },
+            "al_plato": { icon: "fa-plate-wheat", items: [{ n: "Ojo de Bife", d: "Corte premium parrilla.", p: "Consultar" }] },
+            "mar_y_rio": { icon: "fa-fish", items: [{ n: "Salmón Rosado", d: "Vegetales asados.", p: "Consultar" }] },
+            "ensaladas": { icon: "fa-leaf", items: [{ n: "Ensalada Caesar", d: "Pollo y croutons.", p: "Consultar" }] },
+            "bebidas": { icon: "fa-bottle-water", items: [{ n: "Gaseosas", d: "Línea Coca-Cola.", p: "Consultar" }] },
+            "tragos": { icon: "fa-glass-martini", items: [{ n: "Gin Tonic", d: "Tónica premium.", p: "Consultar" }] }
+        };
+
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = Object.keys(laMercedMenu).map(cat => `
+                <div class="category-card bg-white/5 p-10 rounded-[2rem] cursor-pointer text-center group" onclick="openCategory('${cat}')">
+                    <i class="fas ${laMercedMenu[cat].icon} text-3xl mb-4 text-white group-hover:text-[var(--gold)] transition-all"></i>
+                    <h3 class="text-[9px] font-bold uppercase tracking-[0.2em] text-white/60 group-hover:text-white">${cat.replace(/_/g, ' ')}</h3>
+                </div>
+            `).join('');
+        }
+
+        function openCategory(cat) {
+            const panel = document.getElementById('menu-panel');
+            const list = document.getElementById('menu-items-list');
+            const title = document.getElementById('selected-category-title');
+            document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            title.innerText = cat.replace(/_/g, ' ');
+            list.innerHTML = laMercedMenu[cat].items.map((item, index) => `
+                <div class="menu-item-appear flex justify-between items-center border-b border-white/5 pb-6" style="animation-delay: ${index * 0.08}s">
+                    <div class="pr-6"><h4 class="text-white font-bold text-sm uppercase mb-1">${item.n}</h4><p class="text-gray-500 text-[10px] italic">${item.d}</p></div>
+                    <span class="text-[var(--gold)] font-visionary text-[9px]">${item.p}</span>
+                </div>
+            `).join('');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeMenu() { document.getElementById('menu-panel').classList.add('hidden'); }
+
+        document.getElementById('booking-form').onsubmit = (e) => {
+            e.preventDefault();
+            const msg = `SISTEMA_RESERVA: ${document.getElementById('name').value.toUpperCase()} | PAX: ${document.getElementById('guests').value} | FECHA: ${document.getElementById('date').value} | HORA: ${document.getElementById('time').value}`;
+            window.open(`https://wa.me/5493624059829?text=${encodeURIComponent(msg)}`);
+        };
+
+        window.onload = renderCategories;
+    </script>
+</body>
+</html>
